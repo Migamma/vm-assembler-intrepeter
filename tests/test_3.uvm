@@ -1,0 +1,6 @@
+load 10 1
+load 42 2
+write 1 2
+abs 2 3
+load 11 1
+write 1 3
