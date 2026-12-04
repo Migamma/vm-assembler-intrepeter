@@ -62,8 +62,7 @@ public class Assembler {
                 continue;
             }
             int commandAssembler = chooseCommand(command[0], i);
-            AssemblerCommand instruction = new AssemblerCommand(commandAssembler,
-                    Integer.parseInt(command[1]),
+            AssemblerCommand instruction = new AssemblerCommand(commandAssembler, Integer.parseInt(command[1]),
                     Integer.parseInt(command[2]));
             result.add(instruction);
         }

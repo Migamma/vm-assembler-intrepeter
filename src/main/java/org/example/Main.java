@@ -3,6 +3,7 @@ package org.example;
 import org.example.assembler.Assembler;
 import org.example.assembler.AssemblerCommand;
 import org.example.assembler.AssemblerException;
+import org.example.assembler.EncoderBinary;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -38,8 +39,11 @@ public class Main {
         try {
             List<String> lines = Files.readAllLines(Path.of(args[0]));
             Assembler assembler = new Assembler(lines);
-            List<AssemblerCommand> commands = new ArrayList<>();
-            commands = assembler.parse();
+            List<AssemblerCommand> commands = assembler.parse();;
+            EncoderBinary encoder = new EncoderBinary();
+            byte[] commandsByte = encoder.encode(commands);
+
+            saveBinary(Path.of(args[1]), commandsByte);
             if (flag) {
                 printTest(commands);
             }
@@ -58,8 +62,28 @@ public class Main {
      * @param commands команды программы
      */
     public static void printTest(List<AssemblerCommand> commands) {
+        EncoderBinary encoder = new EncoderBinary();
         for (AssemblerCommand com : commands) {
-            System.out.println("A=" + com.a() + " " + "B=" + com.b() + " " + "C=" + com.c());
+            byte[] cmdBytes = encoder.encodeCommand(com);
+            List<String> hexList = new ArrayList<>();
+            for (byte b : cmdBytes){
+                hexList.add(String.format("0x%02X", b));
+            }
+            System.out.println(String.join(", ", hexList));
+        }
+    }
+
+    /**
+     * метод для создания бинарного файла по полученным данным
+     * @param outputPath путь к бинарному файлу
+     * @param data данные для бинарного файла
+     */
+    public static void saveBinary(Path outputPath, byte[] data) {
+        try {
+            Files.write(outputPath, data);
+            System.out.println("Размер бинарного файла: " + data.length + " Байт");
+        } catch (IOException e){
+            System.err.println("Не удалось записаь файл: " + e.getMessage() );
         }
     }
 }
