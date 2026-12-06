@@ -1,5 +1,5 @@
 load 10 1
-load 15 2
+load -15 2
 write 1 2
 
 load 11 1
@@ -7,7 +7,7 @@ load 0 2
 write 1 2
 
 load 12 1
-load 120 2
+load -120 2
 write 1 2
 
 load 13 1
@@ -15,7 +15,7 @@ load 7 2
 write 1 2
 
 load 14 1
-load 42 2
+load -42 2
 write 1 2
 
 load 15 1
@@ -23,7 +23,7 @@ load 999 2
 write 1 2
 
 load 16 1
-load 1 2
+load -1 2
 write 1 2
 
 load 10 1

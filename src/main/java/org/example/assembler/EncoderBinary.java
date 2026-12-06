@@ -22,7 +22,7 @@ public class EncoderBinary {
         byte[] commandByte;
         if (command.a() == CMD_LOAD){
             commandByte = new byte[3];
-            int packed = command.a() | (command.b() << 6) | (command.c() << 19);
+            int packed = command.a() | ((command.b() & 0x1FFF) << 6) | (command.c() << 19);
             commandByte[0] = (byte) (packed & 0xFF);
             commandByte[1] = (byte) ((packed >> 8) & 0xFF);
             commandByte[2] = (byte) ((packed >> 16) & 0xFF);

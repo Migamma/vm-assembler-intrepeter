@@ -3,7 +3,7 @@ load 0 2
 write 1 2
 
 load 31 1
-load 1 2
+load -1 2
 write 1 2
 
 load 32 1
@@ -11,7 +11,7 @@ load 0 2
 write 1 2
 
 load 33 1
-load 2 2
+load -2 2
 write 1 2
 
 load 34 1
@@ -19,7 +19,7 @@ load 0 2
 write 1 2
 
 load 35 1
-load 3 2
+load -3 2
 write 1 2
 
 load 36 1

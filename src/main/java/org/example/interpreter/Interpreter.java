@@ -81,6 +81,9 @@ public class Interpreter {
                 int b2 = bytecode[pc + 2] & 0xFF;
                 int packed = b0 | (b1 << 8) | (b2 << 16);
                 int b = (packed >> 6) & 0x1FFF;
+                if ((b & 0x1000) != 0){
+                    b |= ~0x1FFF;
+                }
                 int c = (packed >> 19) & 0x1F;
                 registers[c] = b;
                 pc += 3;

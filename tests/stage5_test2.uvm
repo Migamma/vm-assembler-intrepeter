@@ -1,5 +1,5 @@
 load 20 1
-load 100 2
+load -100 2
 write 1 2
 
 load 21 1
@@ -7,7 +7,7 @@ load 200 2
 write 1 2
 
 load 22 1
-load 300 2
+load -300 2
 write 1 2
 
 load 23 1
@@ -15,7 +15,7 @@ load 400 2
 write 1 2
 
 load 24 1
-load 500 2
+load -500 2
 write 1 2
 
 load 25 1
@@ -23,7 +23,7 @@ load 600 2
 write 1 2
 
 load 26 1
-load 700 2
+load -700 2
 write 1 2
 
 load 20 1
